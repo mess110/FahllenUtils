@@ -3,7 +3,7 @@ local ADDON, ns = ...
 -- One checkbox per entry in ns.options. Feature files add theirs as
 -- { label, description, get = function() return bool end, set = function(on) end }.
 
-local ROW_HEIGHT = 50
+local ROW_HEIGHT = 46
 local boxes = {}
 
 function ns.RefreshOptions()

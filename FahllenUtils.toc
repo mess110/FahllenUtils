@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: FahllenUtils
-## Notes: Personal utilities. Tracks profession cooldowns across your characters, lets you move the minimap mail icon and can hide Status Bar 1.
+## Notes: Personal utilities. Tracks profession cooldowns across your characters, lets you move the minimap mail icon and the raid panel, and can hide Status Bar 1, the menu bar and the bag bar.
 ## Author: Fahllen
-## Version: 0.3.0
+## Version: 0.4.0
 ## X-Website: https://github.com/mess110/FahllenUtils
 ## X-License: MIT
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
@@ -20,5 +20,7 @@ CooldownsTab.lua
 OptionsTab.lua
 Minimap.lua
 MailIcon.lua
+RaidPanel.lua
 StatusBar.lua
+HoverBars.lua
 DebuffTimers.lua

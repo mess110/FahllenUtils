@@ -3,7 +3,7 @@ local ADDON, ns = ...
 -- The main window. Feature files add tabs to it with ns.AddTab; they show in the
 -- order they were added, and the window always opens on the first one.
 
-local WIDTH, HEIGHT = 500, 340
+local WIDTH, HEIGHT = 500, 410
 local tabs = {}
 local window
 

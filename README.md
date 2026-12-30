@@ -8,8 +8,12 @@ A small collection of World of Warcraft utilities. Made for WoW Forever only.
   and other long cooldowns are ready on all your characters.
 - [Mail icon mover](#mail-icon-mover): move the minimap "you have new mail" icon
   anywhere on screen.
+- [Raid panel mover](#raid-panel-mover): move the party and raid panel with the markers,
+  ready check and leave party buttons.
 - [Hide Status Bar 1](#hide-status-bar-1): get rid of the experience, reputation or
   honor bar, including in battlegrounds.
+- [Auto-hide the menu and bag bars](#auto-hide-the-menu-and-bag-bars): show them only
+  while you hover over them.
 - [Debuff timers](#debuff-timers): keep timers below the icons when debuff rows grow
   upwards.
 
@@ -58,10 +62,27 @@ This used to be a separate addon,
 [Mail Icon Mover](https://github.com/mess110/MailIconMover). To keep your icon
 position, log in once with both addons installed, then remove `MailIconMover`.
 
+## Raid panel mover
+
+The game keeps the party and raid panel at the left edge of the screen, and Edit Mode
+can't move it. **Shift + left-drag** the open panel or its arrow to put it anywhere.
+**Shift + right-click** puts it back. When collapsed, only the arrow shows where you
+left it.
+
+Party and raid frames that are still in their default place are attached to this panel,
+so they move with it, and the panel can't be moved in combat. Place them yourself in
+Edit Mode to separate them.
+
 ## Hide Status Bar 1
 
 The game shows this bar in battlegrounds even if you don't want it. Tick **Hide
 Status Bar 1** in the options to hide it everywhere, and untick it to bring it back. It is off by default, and Status Bar 2 is not affected.
+
+## Auto-hide the menu and bag bars
+
+Tick **Auto-hide the menu bar** or **Auto-hide the bag bar** in the options to fade that
+bar out until you move the mouse over it. Both are off by default. The bars stay visible
+in Edit Mode, and the menu also stays visible on the vehicle bar.
 
 ## Debuff timers
 
@@ -76,7 +97,10 @@ The **Options** tab of the window has a checkbox for each of these:
 
 - Show the minimap button
 - Allow moving the mail icon
+- Allow moving the party and raid panel
 - Hide Status Bar 1
+- Auto-hide the menu bar
+- Auto-hide the bag bar
 - Keep debuff timers below the icons
 
 They are saved per WoW account.
