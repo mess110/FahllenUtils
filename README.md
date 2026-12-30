@@ -8,6 +8,10 @@ A small collection of World of Warcraft utilities. Made for WoW Forever only.
   and other long cooldowns are ready on all your characters.
 - [Mail icon mover](#mail-icon-mover): move the minimap "you have new mail" icon
   anywhere on screen.
+- [Hide Status Bar 1](#hide-status-bar-1): get rid of the experience, reputation or
+  honor bar, including in battlegrounds.
+- [Debuff timers](#debuff-timers): keep timers below the icons when debuff rows grow
+  upwards.
 
 ## Install
 
@@ -17,8 +21,8 @@ you use GitHub's **Download ZIP**, rename the extracted folder from
 
 ## Profession cooldowns
 
-Click the pocket watch on the minimap to open the window. It lists every tracked
-cooldown on your characters with the time left, ready ones first. Hover a row for
+Click the pocket watch on the minimap to open the window. The **Cooldowns** tab lists
+every tracked cooldown on your characters with the time left, ready ones first. Hover a row for
 the exact date and time, or hover the minimap button for a quick overview.
 
 Log in once on each character that has a cooldown. The game only shows an addon
@@ -48,16 +52,40 @@ When you have mail, hover the mail icon:
 - **Shift + left-drag** moves it anywhere on screen. Without Shift it stays put,
   so you can't move it by accident.
 - **Shift + right-click** puts it back where the game had it.
+- Turn off **Allow moving the mail icon** in the options to lock it where it is.
 
 This used to be a separate addon,
 [Mail Icon Mover](https://github.com/mess110/MailIconMover). To keep your icon
 position, log in once with both addons installed, then remove `MailIconMover`.
 
+## Hide Status Bar 1
+
+The game shows this bar in battlegrounds even if you don't want it. Tick **Hide
+Status Bar 1** in the options to hide it everywhere, and untick it to bring it back. It is off by default, and Status Bar 2 is not affected.
+
+## Debuff timers
+
+To make debuff rows start at the bottom and grow upwards, open Edit Mode, select the
+debuff frame and set **Icon Wrap** to **Up**. The game then also moves the timers above
+the icons. FahllenUtils keeps them below. This is on by default; turn off **Keep debuff
+timers below the icons** in the options to get the game's own placement.
+
+## Options
+
+The **Options** tab of the window has a checkbox for each of these:
+
+- Show the minimap button
+- Allow moving the mail icon
+- Hide Status Bar 1
+- Keep debuff timers below the icons
+
+They are saved per WoW account.
+
 ## Commands
 
 | Command | What it does |
 | --- | --- |
-| `/futils` | Open or close the cooldown window |
+| `/futils` | Open or close the window |
 | `/futils minimap` | Show or hide the minimap button |
 | `/futils forget First Last` | Remove a character from the list |
 | `/futils help` | List the commands |

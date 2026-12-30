@@ -116,7 +116,7 @@ local function scan()
     for key, record in pairs(current.cooldowns) do
         if record.spellID then saveSpell(key, record.spellID) end
     end
-    if ns.RefreshCooldownsWindow then ns.RefreshCooldownsWindow() end
+    ns.RefreshCooldowns()
 end
 
 -- True when the open profession is the player's own, not a link, guild or NPC one.
@@ -286,6 +286,6 @@ function ns.ForgetCharacter(who)
             end
         end
     end
-    if ns.RefreshCooldownsWindow then ns.RefreshCooldownsWindow() end
+    ns.RefreshCooldowns()
     return count
 end

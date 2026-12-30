@@ -7,7 +7,7 @@ table.insert(ns.onLogin, function()
         type = "launcher",
         text = ADDON,
         icon = "Interface\\Icons\\INV_Misc_PocketWatch_01",
-        OnClick = function() ns.ToggleCooldownsWindow() end,
+        OnClick = function() ns.ToggleWindow() end,
         OnTooltipShow = function(tooltip)
             tooltip:AddLine(ADDON)
             for _, entry in ipairs(ns.GetCooldownList()) do
@@ -20,9 +20,15 @@ table.insert(ns.onLogin, function()
     dbIcon:Register(ADDON, launcher, ns.db.minimap)
 end)
 
-function ns.ToggleMinimapButton()
-    local hide = not ns.db.minimap.hide
-    ns.db.minimap.hide = hide
-    if hide then dbIcon:Hide(ADDON) else dbIcon:Show(ADDON) end
-    ns.Print("Minimap button " .. (hide and "hidden." or "shown."))
+function ns.SetMinimapButtonShown(show)
+    ns.db.minimap.hide = not show
+    if show then dbIcon:Show(ADDON) else dbIcon:Hide(ADDON) end
+    ns.RefreshOptions()
 end
+
+table.insert(ns.options, {
+    label = "Show the minimap button",
+    description = "Without it, type /futils to open this window.",
+    get = function() return not ns.db.minimap.hide end,
+    set = ns.SetMinimapButtonShown,
+})

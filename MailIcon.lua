@@ -14,7 +14,9 @@ local CANDIDATES = {
 
 local HINT = "Shift-drag to move. Shift-right-click to reset."
 
-local db -- x, y: center of the icon in UIParent coordinates; nil = Blizzard position
+-- x, y: center of the icon in UIParent coordinates; nil = Blizzard position
+-- locked: Shift-dragging and Shift-right-clicking the icon do nothing
+local db
 local frame
 local original -- { parent, points = { {GetPoint(i)}, ... } }
 local applying = false
@@ -101,7 +103,7 @@ local function Hook()
 
     -- Only move while Shift is held, so the icon can't be dragged by accident.
     frame:HookScript("OnDragStart", function(self)
-        if not IsShiftKeyDown() then return end
+        if db.locked or not IsShiftKeyDown() then return end
         dragging = true
         self:StartMoving()
     end)
@@ -114,13 +116,13 @@ local function Hook()
         Apply()
     end)
     frame:HookScript("OnMouseUp", function(_, button)
-        if button == "RightButton" and IsShiftKeyDown() then
+        if button == "RightButton" and IsShiftKeyDown() and not db.locked then
             Reset()
         end
     end)
     -- Add the hint under Blizzard's "you have mail from..." tooltip.
     frame:HookScript("OnEnter", function(self)
-        if GameTooltip:IsOwned(self) then
+        if not db.locked and GameTooltip:IsOwned(self) then
             GameTooltip:AddLine(HINT, 0.5, 0.5, 0.5)
             GameTooltip:Show()
         end
@@ -150,6 +152,13 @@ local function TryInit(attempt)
         ns.Print("Could not find the mail icon.")
     end
 end
+
+table.insert(ns.options, {
+    label = "Allow moving the mail icon",
+    description = "Shift-drag moves it, Shift-right-click resets it. Turn off to lock it where it is.",
+    get = function() return not db.locked end,
+    set = function(on) db.locked = not on or nil end,
+})
 
 table.insert(ns.onLogin, function()
     ns.db.mailIcon = ns.db.mailIcon or {}

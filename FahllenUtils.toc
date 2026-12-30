@@ -1,8 +1,8 @@
 ## Interface: 16001
 ## Title: FahllenUtils
-## Notes: Personal utilities. Tracks profession cooldowns across your characters and lets you move the minimap mail icon.
+## Notes: Personal utilities. Tracks profession cooldowns across your characters, lets you move the minimap mail icon and can hide Status Bar 1.
 ## Author: Fahllen
-## Version: 0.2.0
+## Version: 0.3.0
 ## X-Website: https://github.com/mess110/FahllenUtils
 ## X-License: MIT
 ## IconTexture: Interface\Icons\INV_Misc_PocketWatch_01
@@ -14,7 +14,11 @@ Libs\LibDataBroker-1.1\LibDataBroker-1.1.lua
 Libs\LibDBIcon-1.0\LibDBIcon-1.0.lua
 
 Core.lua
+Window.lua
 Cooldowns.lua
-CooldownsWindow.lua
+CooldownsTab.lua
+OptionsTab.lua
 Minimap.lua
 MailIcon.lua
+StatusBar.lua
+DebuffTimers.lua
